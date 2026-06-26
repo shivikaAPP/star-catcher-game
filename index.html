@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Catcher - Cosmic Adventure</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="background">
+        <div class="stars"></div>
+    </div>
+
+    <!-- Home Screen -->
+    <section id="home-screen" class="screen">
+
+        <div class="game-card">
+
+            <h1 class="game-title">⭐ Star Catcher</h1>
+
+            <p class="subtitle">
+                Cosmic Adventure
+            </p>
+
+            <div class="instructions">
+                <h2>Mission</h2>
+
+                <p>⭐ Collect Golden Stars</p>
+                <p>☄️ Avoid Meteors</p>
+                <p>❤️ You have 3 Lives</p>
+                <p>🏆 Beat Your High Score</p>
+            </div>
+
+            <div class="high-score">
+                High Score :
+                <span id="highScore">0</span>
+            </div>
+
+            <button id="startBtn">
+                🚀 Start Game
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Game Screen -->
+    <section id="game-screen" class="hidden">
+
+        <!-- Top Bar -->
+        <div class="top-bar">
+
+            <div class="score-box">
+                ⭐ Score :
+                <span id="score">0</span>
+            </div>
+
+            <div class="lives-box">
+                ❤️❤️❤️
+                <div class="settings-box">
+    <button id="settingsBtn">⚙️</button>
+</div>
+            </div>
+
+        </div>
+
+        <!-- Game Area -->
+        <div id="game-area">
+
+            <!-- Spaceship -->
+            <div id="player">
+                🚀
+            </div>
+
+        </div>
+
+        <!-- Mobile Controls -->
+        <div class="controls">
+
+            <button id="leftBtn">⬅️</button>
+
+            <button id="upBtn">⬆️</button>
+
+            <button id="downBtn">⬇️</button>
+
+            <button id="rightBtn">➡️</button>
+
+        </div>
+
+    </section>
+
+    <!-- Game Over Popup --> p
+    <div id="gameOverPopup" class="popup hidden">
+
+        <div class="popup-card">
+
+            <h2>💥 Game Over</h2>
+
+            <p>
+                Your Score :
+                <span id="finalScore">0</span>
+            </p>
+
+            <p>
+                High Score :
+                <span id="finalHighScore">0</span>
+            </p>
+
+            <button id="restartBtn">
+                🔄 Play Again
+            </button>
+
+        </div>
+
+    </div>
+    <!-- Settings Menu -->
+<div id="settingsMenu" class="popup hidden">
+
+    <div class="popup-card">
+
+        <h2>⚙️ Settings</h2>
+
+        <button id="pauseBtn">⏸ Pause</button>
+
+        <button id="resumeBtn">▶ Resume</button>
+
+        <button id="restartGameBtn">🔄 Restart</button>
+
+        <button id="closeSettings">❌ Close</button>
+
+    </div>
+
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

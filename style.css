@@ -1,0 +1,342 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(180deg,#050816,#0d1b3d,#1a1242);
+    color:#fff;
+    overflow:hidden;
+}
+
+/* Background */
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-2;
+}
+
+.stars{
+    width:100%;
+    height:100%;
+    background-image:
+    radial-gradient(white 1px,transparent 1px),
+    radial-gradient(#ffd54f 1px,transparent 1px),
+    radial-gradient(#4fc3f7 1px,transparent 1px);
+
+    background-size:80px 80px,120px 120px,160px 160px;
+    animation:moveStars 40s linear infinite;
+    opacity:.8;
+}
+
+@keyframes moveStars{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(100px);
+    }
+}
+
+/* Screen */
+.screen{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.hidden{
+    display: none !important;
+}
+
+#gameOverPopup.hidden{
+    display: none !important;
+}
+
+#game-screen.hidden{
+    display: none !important;
+}
+
+#home-screen.hidden{
+    display: none !important;
+}
+
+
+
+/* Card */
+.game-card{
+    width:90%;
+    max-width:380px;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(15px);
+
+    box-shadow:0 0 30px rgba(79,195,247,.35);
+}
+
+.game-title{
+    font-size:38px;
+    color:#ffd54f;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    color:#bdbdbd;
+    margin-bottom:25px;
+}
+
+.instructions{
+    text-align:left;
+    margin-bottom:25px;
+}
+
+.instructions h2{
+    margin-bottom:10px;
+}
+
+.instructions p{
+    margin:8px 0;
+}
+
+.high-score{
+    margin:20px 0;
+    font-size:20px;
+    color:#4fc3f7;
+}
+
+/* Buttons */
+
+button{
+    border:none;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#startBtn,
+#restartBtn{
+
+    width:100%;
+    padding:15px;
+    border-radius:40px;
+
+    font-size:18px;
+    font-weight:bold;
+
+    background:#4fc3f7;
+    color:#fff;
+}
+
+#startBtn:hover,
+#restartBtn:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:0 0 25px #4fc3f7;
+}
+
+/* Top Bar */
+
+.top-bar{
+
+    position:absolute;
+
+    top:15px;
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    font-size:20px;
+}
+
+/* Game Area */
+
+#game-area{
+
+    width:95%;
+
+    max-width:420px;
+
+    height:75vh;
+
+    margin:70px auto;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    position:relative;
+
+    background:rgba(255,255,255,.05);
+
+    border:2px solid rgba(255,255,255,.1);
+
+    box-shadow:0 0 20px rgba(79,195,247,.2);
+}
+
+/* Player */
+
+#player{
+
+    position:absolute;
+
+    bottom:20px;
+
+    left:45%;
+
+    font-size:45px;
+
+    transition:.1s;
+}
+
+/* Falling Objects */
+
+.star,
+.meteor{
+
+    position:absolute;
+
+    font-size:35px;
+
+    animation:fall linear;
+}
+
+@keyframes fall{
+
+    from{
+        transform:translateY(-60px);
+    }
+
+    to{
+        transform:translateY(800px);
+    }
+
+}
+
+/* Mobile Controls */
+
+.controls{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+    margin-top:10px;
+}
+
+.controls button{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    background:#4fc3f7;
+
+    font-size:22px;
+
+    color:white;
+}
+
+.controls button:active{
+
+    transform:scale(.9);
+}
+
+/* Popup */
+
+.popup{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,.75);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+.popup-card{
+
+    width:90%;
+
+    max-width:350px;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    background:#131b3d;
+
+    box-shadow:0 0 25px #4fc3f7;
+}
+
+.popup-card h2{
+
+    color:#ffd54f;
+
+    margin-bottom:20px;
+}
+
+.popup-card p{
+
+    margin:12px 0;
+
+    font-size:18px;
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+
+.game-title{
+    font-size:30px;
+}
+
+#player{
+    font-size:40px;
+}
+
+.controls button{
+
+    width:50px;
+    height:50px;
+}
+
+}
+.star,
+.meteor{
+    position:absolute;
+    font-size:32px;
+    user-select:none;
+    pointer-events:none;
+}
