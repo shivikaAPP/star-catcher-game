@@ -34,7 +34,12 @@ const downBtn = document.getElementById("downBtn");
 // Settings
 const settingsBtn = document.getElementById("settingsBtn");
 const settingsMenu = document.getElementById("settingsMenu");
-
+const collectSound = new 
+Audio("sounds/collect sound.mp3");
+const hitSound = new 
+Audio("sounds/break sound.mp3");
+const gameOverSound = new 
+Audio("sounds/game over sound.mp3");
 const pauseBtn = document.getElementById("pauseBtn");
 const resumeBtn = document.getElementById("resumeBtn");
 const restartGameBtn = document.getElementById("restartGameBtn");
@@ -201,18 +206,22 @@ function createObject(type){
                 score+=10;
 
                 scoreText.textContent=score;
-
+                collectSound.currentTime = 0;
+                collectSound.play();
             }
 
             else{
 
                 lives--;
+                hitSound.currentTime = 0;
+                hitSound.play();
 
                 livesBox.innerHTML="❤️".repeat(lives);
 
                 if(lives<=0){
-
-                    endGame();
+                   endGame();
+                 gameOverSound.currentTime = 0;
+                 gameOverSound.play();   
 
                 }
 
