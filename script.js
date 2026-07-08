@@ -15,7 +15,7 @@ const player = document.getElementById("player");
 
 const scoreText = document.getElementById("score");
 const highScoreText = document.getElementById("highScore");
-
+const levelText = document.getElementById("level");
 const finalScore = document.getElementById("finalScore");
 const finalHighScore = document.getElementById("finalHighScore");
 
@@ -40,6 +40,9 @@ const hitSound = new
 Audio("sounds/break sound.mp3");
 const gameOverSound = new 
 Audio("sounds/game over sound.mp3");
+const bgMusic = new Audio("sounds/bg-music.mp3");
+bgMusic.loop = true;
+bgMusic.volume = 0.5;
 const pauseBtn = document.getElementById("pauseBtn");
 const resumeBtn = document.getElementById("resumeBtn");
 const restartGameBtn = document.getElementById("restartGameBtn");
@@ -49,7 +52,9 @@ const closeSettings = document.getElementById("closeSettings");
 
 let score = 0;
 let lives = 3;
-
+let level = 1;
+let highScore = localStorage.getItem("highScore") || 0;
+highScoreText.textContent = highScore;
 let playerX = 180;
 let playerY = 500;
 
@@ -61,9 +66,6 @@ let gamePaused = false;
 let starSpawner;
 let meteorSpawner;
 
-let highScore = localStorage.getItem("starHighScore") || 0;
-
-highScoreText.textContent = highScore;
 
 // ----------- Update Player -----------
 
@@ -136,6 +138,7 @@ startBtn.addEventListener("click",()=>{
     gamePaused=false;
 
     updatePlayer();
+    bgMusic.play();
     startSpawner();
 
 });
@@ -149,12 +152,13 @@ function createObject(type){
     if(!gameRunning) return;
 
     const object=document.createElement("div");
-
-    object.classList.add(type);
-
-    object.innerHTML=(type==="star")?"⭐":"☄️";
-
-    object.style.left=Math.random()*(gameArea.clientWidth-40)+"px";
+     object.classList.add(type);
+    if(type === "star"){
+    object.textContent = "⭐";
+}else{
+    object.textContent = "☄️";
+}
+     object.style.left=Math.random()*(gameArea.clientWidth-40)+"px";
 
     object.style.top="-40px";
 
@@ -163,22 +167,21 @@ function createObject(type){
     let y=-40;
 
     let speed=(type==="star")?3:4;
+    speed += Math.floor(score/50);
 
     const fall=setInterval(()=>{
 
-        if(!gameRunning){
+      if (!gameRunning) {
+    clearInterval(fall);
+    object.remove();
+    return;
+}
 
-            clearInterval(fall);
-            object.remove();
-            return;
+if (gamePaused) return;
 
-        }
-
-        if(gamePaused) return;
-
-        y+=speed;
-
-        object.style.top=y+"px";
+y += speed;
+object.style.top = y + "px";
+        
 
         // Collision
         const playerRect=player.getBoundingClientRect();
@@ -195,11 +198,43 @@ function createObject(type){
 
             playerRect.bottom>objectRect.top
 
-        ){
-
+        )
+        {
             clearInterval(fall);
 
-            object.remove();
+if(type==="star"){
+    object.classList.add("collect-animation");
+
+    setTimeout(()=>{
+        object.remove();
+    },300);
+
+    score += 10;
+
+    scoreText.textContent = score;
+    if (score > highScore) {
+    highScore = score;
+    localStorage.setItem("highScore", highScore);
+    highScoreText.textContent = highScore;
+}
+    collectSound.currentTime = 0;
+    collectSound.play();
+}
+else{
+    object.remove();
+
+    lives--;
+    hitSound.currentTime = 0;
+    hitSound.play();
+
+    livesBox.innerHTML = "🧡".repeat(lives);
+
+    if(lives<=0){
+        endGame();
+        gameOverSound.currentTime = 0;
+        gameOverSound.play();
+    }
+}
 
             if(type==="star"){
 

@@ -340,3 +340,43 @@ button{
     user-select:none;
     pointer-events:none;
 }
+/* ===== Star Collect Animation ===== */
+
+@keyframes collectEffect {
+    0%{
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px gold);
+    }
+
+    50%{
+        transform: scale(1.8);
+        filter: drop-shadow(0 0 20px yellow);
+    }
+
+    100%{
+        transform: scale(0);
+        opacity:0;
+    }
+}
+
+.collect-animation{
+    animation: collectEffect 0.35s ease;
+}
+.collect-animation{
+    animation: collectPop 0.3s ease forwards;
+}
+
+@keyframes collectPop{
+    0%{
+        transform: scale(1);
+    }
+
+    50%{
+        transform: scale(1.6);
+    }
+
+    100%{
+        transform: scale(0);
+        opacity: 0;
+    }
+}
